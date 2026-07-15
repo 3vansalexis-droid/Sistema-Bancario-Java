@@ -77,9 +77,9 @@ public class Main {
                             do {
                                 System.out.println("\n--- ACCIONES ---");
                                 if (esDebito) {
-                                    System.out.println("1. Comprar\n2. Depositar\n3. Retirar\n4. Transferir\n5. Bloquear\n6. Dar de Baja\n7. Vista Rapida\n8. Historial\n9. Regresar");
+                                    System.out.println("1. Comprar\n2. Depositar\n3. Retirar\n4. Transferir\n5. Bloquear\n6. Desbloquear\n7. Dar de Baja\n8. Vista Rapida\n9. Historial\n10. Regresar");
                                 } else {
-                                    System.out.println("1. Comprar\n2. Pagar Credito\n3. Bloquear\n4. Dar de Baja\n5. Vista Rapida\n6. Historial\n7. Regresar");
+                                    System.out.println("1. Comprar\n2. Pagar Credito\n3. Bloquear\n4. Desbloquear\n5. Dar de Baja\n6. Vista Rapida\n7. Historial\n8. Regresar");
                                 }
                                 System.out.print("Opcion: ");
                                 opcOp = teclado.nextInt();
@@ -131,10 +131,11 @@ public class Main {
                                             }
                                             break;
                                         case 5: ((IDebito) tarjetaSeleccionada).bloquear(); break;
-                                        case 6: ((IDebito) tarjetaSeleccionada).darDeBaja(); break;
-                                        case 7: tarjetaSeleccionada.verMovimientos(); break;
-                                        case 8: tarjetaSeleccionada.verHistorial(); break;
-                                        case 9: System.out.println("Guardando tarjeta..."); break;
+                                        case 6: ((IDebito) tarjetaSeleccionada).desbloquear(); break;
+                                        case 7: ((IDebito) tarjetaSeleccionada).darDeBaja(); break;
+                                        case 8: tarjetaSeleccionada.verMovimientos(); break;
+                                        case 9: tarjetaSeleccionada.verHistorial(); break;
+                                        case 10: System.out.println("Guardando tarjeta..."); break;
                                         default: System.out.println("Opcion no valida."); break;
                                     }
                                 } else {
@@ -147,10 +148,11 @@ public class Main {
                                         case 1: ((ICredito) tarjetaSeleccionada).comprar(monto); break;
                                         case 2: ((ICredito) tarjetaSeleccionada).pagar(monto); break;
                                         case 3: ((ICredito) tarjetaSeleccionada).bloquear(); break;
-                                        case 4: ((ICredito) tarjetaSeleccionada).darDeBaja(); break;
-                                        case 5: tarjetaSeleccionada.verMovimientos(); break;
-                                        case 6: tarjetaSeleccionada.verHistorial(); break;
-                                        case 7: System.out.println("Guardando tarjeta..."); break;
+                                        case 4: ((ICredito) tarjetaSeleccionada).desbloquear();break;
+                                        case 5: ((ICredito) tarjetaSeleccionada).darDeBaja(); break;
+                                        case 6: tarjetaSeleccionada.verMovimientos(); break;
+                                        case 7: tarjetaSeleccionada.verHistorial(); break;
+                                        case 8: System.out.println("Guardando tarjeta..."); break;
                                         default: System.out.println("Opcion no valida."); break;
                                     }
                                 }

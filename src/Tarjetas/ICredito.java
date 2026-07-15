@@ -5,4 +5,5 @@ public interface ICredito {
     void pagar(double monto);
     void bloquear();
     void darDeBaja();
+    void desbloquear();
 }

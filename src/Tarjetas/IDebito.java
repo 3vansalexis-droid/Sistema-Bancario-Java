@@ -7,4 +7,5 @@ public interface IDebito {
     void transferir(double monto, Tarjeta destino);
     void bloquear();
     void darDeBaja();
+    void desbloquear();
 }

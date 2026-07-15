@@ -58,9 +58,19 @@ public class Debito extends Tarjeta implements IDebito {
    }
 
    @Override
+   public void desbloquear() {
+      if (!isActivo()) {
+         System.out.println("DEBITO desbloqueado.");
+         setActivo(true);
+      } else{
+         System.out.println("Ya se encuentra activo.");
+      }
+   }
+
+   @Override
    public void darDeBaja() {
-      if (this.saldo > 0) System.out.println("Retira fondos antes de cancelar.");
-      else { setActivo(false); this.saldo = 0; System.out.println("DEBITO cancelada."); }
+      setActivo(false);
+      this.saldo = 0; System.out.println("DEBITO cancelada por robo.");
    }
 
    @Override

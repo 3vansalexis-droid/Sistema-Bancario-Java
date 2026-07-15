@@ -24,7 +24,7 @@ public class Credito extends Tarjeta implements ICredito {
             registrar("Compra a credito: -$" + montoCompra);
             System.out.println("Compra autorizada.");
         }
-    }
+    }  
 
     @Override
     public void pagar(double montoPago) {
@@ -42,9 +42,19 @@ public class Credito extends Tarjeta implements ICredito {
     }
 
     @Override
+    public void desbloquear() {
+        if (!isActivo()) {
+            System.out.println("CREDITO desbloqueado.");
+            setActivo(true);
+        } else{
+        System.out.println("El credito ya se encuentra activo.");
+    }
+    }
+
+    @Override
     public void darDeBaja() {
-        if (this.deudaActual > 0) System.out.println("Liquida tu deuda para cancelar.");
-        else { setActivo(false); System.out.println("CREDITO cancelada."); }
+          setActivo(false);
+            System.out.println("CREDITO cancelado por robo.");
     }
 
     @Override
@@ -59,4 +69,6 @@ public class Credito extends Tarjeta implements ICredito {
         if (historial.isEmpty()) System.out.println("Aun no tienes movimientos registrados.");
         for (String mov : historial) System.out.println(" -> " + mov);
     }
+
+
 }
